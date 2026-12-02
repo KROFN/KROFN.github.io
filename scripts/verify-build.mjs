@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile, stat } from "node:fs/promises";
+import { readFile, readdir, stat } from "node:fs/promises";
 import { resolve } from "node:path";
 
 const dir = resolve("dist");
@@ -9,6 +9,10 @@ const routes = [
   { path: "creative/index.html", canonical: "https://krofn.ru/creative/" },
 ];
 
+const assets = resolve(dir, "assets");
+const jsFiles = (await readdir(assets)).filter((file) => file.endsWith(".js"));
+const scripts = (await Promise.all(jsFiles.map(file => readFile(resolve(assets, file), "utf8")))).join("\n");
+assert.ok(jsFiles.some(file => file.startsWith("LegacyPortfolio-")), "Legacy animation code must be a separate chunk");
 for (const route of routes) {
   const html = await readFile(resolve(dir, route.path), "utf8");
   assert.match(html, /<title>[^<]+<\/title>/);
@@ -31,9 +35,9 @@ for (const route of routes) {
     assert.ok(html.includes('<meta property="og:image" content="https://krofn.ru/img/krofn-og.jpg"'), "Work must use the dedicated KROFN social card");
     assert.ok(html.includes('<meta name="twitter:image" content="https://krofn.ru/img/krofn-og.jpg"'), "Work Twitter card must use the dedicated KROFN social card");
     assert.ok(html.includes("разработка для агентств"), "Work-specific page title missing");
-    assert.ok(html.includes("https://krofn.ru/mitta-test/"), "MITTA live demo missing from Work");
-    assert.ok(html.includes("https://krofn.ru/sirius-test/"), "SIRIUS live demo missing from Work");
-    assert.ok(html.includes("Инициативный концепт"), "MITTA/SIRIUS portfolio cases must stay labeled as initiative concepts");
+    assert.ok(scripts.includes("https://krofn.ru/mitta-test/"), "MITTA live demo missing from Work");
+    assert.ok(scripts.includes("https://krofn.ru/sirius-test/"), "SIRIUS live demo missing from Work");
+    assert.ok(scripts.includes("Инициативный концепт"), "MITTA/SIRIUS portfolio cases must stay labeled as initiative concepts");
   }
 }
 for (const icon of ["favicon.ico", "favicon.svg", "favicon-32x32.png", "apple-touch-icon.png"]) {

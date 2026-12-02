@@ -1,278 +1,125 @@
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type Dispatch,
-  type KeyboardEvent,
-  type SetStateAction,
-  type TouchEvent,
-} from "react";
-import { manualCases } from "./content";
-import type { ManualCase } from "./content";
+import { useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
+import { manualCases, type ManualCase } from "./content";
+import "./ManualCases.css";
 
 function CaseMedia({ item }: { item: ManualCase }) {
   const [failed, setFailed] = useState(false);
-
-  useEffect(() => setFailed(false), [item.id]);
-
   return (
-    <div
-      className={`preview preview-${item.id} is-visible${failed ? " missing-authentic-media" : ""}`}
-      data-testid="current-case-media"
-    >
-      {!failed && (
-        <img
-          key={item.id}
-          src={item.media.src}
-          srcSet={item.media.srcSet}
-          sizes={item.media.sizes}
-          alt={item.mediaAlt}
-          loading={item.id === "sirius" ? "eager" : "lazy"}
-          decoding="async"
-          onError={() => setFailed(true)}
-          className={item.id === "sirius" ? undefined : "project-authentic"}
-        />
+    <div className={`preview preview-${item.id} is-visible`} data-testid="current-case-media">
+      {failed ? <span className="media-error" role="status">Изображение недоступно</span> : (
+        <img src={item.media.src} srcSet={item.media.srcSet} sizes={item.media.sizes}
+          alt={item.mediaAlt} loading="lazy" decoding="async" onError={() => setFailed(true)} />
       )}
-      {failed && <span className="media-error" role="status">Исходное изображение недоступно</span>}
     </div>
   );
 }
 
-function ProjectImageDialog({
-  item,
-  dialogRef,
-  onClose,
-}: {
-  item: ManualCase;
-  dialogRef: React.RefObject<HTMLDialogElement | null>;
-  onClose: () => void;
-}) {
-  return (
-    <dialog
-      className="media-dialog"
-      ref={dialogRef}
-      aria-label="Полное изображение проекта"
-      onClose={onClose}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) event.currentTarget.close();
-      }}
-    >
-      <div className="media-dialog-bar">
-        <strong>{item.name} / ПОЛНОЕ ИЗОБРАЖЕНИЕ</strong>
-        <button type="button" onClick={() => dialogRef.current?.close()} aria-label="Закрыть просмотр">
-          ✕ ЗАКРЫТЬ
-        </button>
-      </div>
-      <div className="media-dialog-scroll">
-        <img src={item.media.full} alt={item.mediaAlt} decoding="async" />
-      </div>
-      <div className="media-dialog-foot">
-        <span>{item.mediaCaption}</span>
-        <a href={item.media.full} target="_blank" rel="noopener noreferrer">Открыть оригинальный файл ↗</a>
-      </div>
-    </dialog>
-  );
-}
-
-export default function CaseStage({
-  active,
-  setActive,
-}: {
-  active: number;
-  setActive: Dispatch<SetStateAction<number>>;
-}) {
+export default function CaseStage({ active, setActive }: { active: number; setActive: (next: number) => void }) {
   const item = manualCases[active];
-  const dialogRef = useRef<HTMLDialogElement | null>(null);
-  const expandRef = useRef<HTMLButtonElement | null>(null);
-  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const opener = useRef<HTMLButtonElement>(null);
+  const controlRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const start = useRef<{ x: number; y: number } | null>(null);
+  const [imageOpen, setImageOpen] = useState(false);
 
-  useEffect(() => {
-    const previews = manualCases
-      .filter((c) => c.id !== item.id)
-      .map((c) => {
-        const picture = new Image();
-        picture.src = c.media.src;
-        return picture;
-      });
+  function pick(index: number) {
+    setActive((index + manualCases.length) % manualCases.length);
+  }
 
-    return () => {
-      previews.forEach((picture) => {
-        picture.onload = null;
-        picture.onerror = null;
-      });
-    };
-  }, [item.id]);
+  function onTabKey(event: KeyboardEvent<HTMLButtonElement>) {
+    const next = ({ ArrowLeft: active - 1, ArrowRight: active + 1, Home: 0, End: manualCases.length - 1 } as Record<string, number>)[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    const index = (next + manualCases.length) % manualCases.length;
+    pick(index);
+    controlRefs.current[index]?.focus();
+  }
 
-  const select = useCallback(
-    (requested: number) => {
-      const index = (requested + manualCases.length) % manualCases.length;
-      setActive(index);
-    },
-    [setActive],
-  );
-
-  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-      event.preventDefault();
-      select(active + (event.key === "ArrowRight" ? 1 : -1));
-    }
-  };
-
-  const onTouchStart = (event: TouchEvent<HTMLDivElement>) => {
-    const touch = event.changedTouches[0];
-    touchStart.current = { x: touch.clientX, y: touch.clientY };
-  };
-
-  const onTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
-    const touch = event.changedTouches[0];
-    const start = touchStart.current;
-    touchStart.current = null;
-    if (!start) return;
-
-    const dx = touch.clientX - start.x;
-    const dy = touch.clientY - start.y;
-    if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.6) {
-      select(active + (dx < 0 ? 1 : -1));
-    }
-  };
+  function onTouchEnd(event: TouchEvent<HTMLElement>) {
+    const point = event.changedTouches[0];
+    const initial = start.current;
+    start.current = null;
+    if (!initial || !point) return;
+    const dx = point.clientX - initial.x;
+    const dy = point.clientY - initial.y;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) pick(active + (dx < 0 ? 1 : -1));
+  }
 
   return (
-    <>
-      <section aria-labelledby="case-name" className="section scene scene-cases projects" id="cases">
-        <div className="section-rail shell">
-          <span className="rail-number">§ 02</span>
-          <span className="rail-heading">К Е Й С / П Р О Е К Т Ы</span>
-          <span className="rail-end">ИЗБРАННОЕ / 03 РАБОТЫ</span>
+    <section aria-labelledby="selected-work-title" className="section scene scene-cases projects" id="cases">
+      <div className="section-rail shell">
+        <span className="rail-number">§ 02</span>
+        <h2 className="rail-heading" id="selected-work-title">Избранные проекты</h2>
+        <span className="rail-end">ДОСЬЕ / 01—03</span>
+      </div>
+      <div className="case-picker shell" role="tablist" aria-label="Избранные проекты">
+        {manualCases.map((entry, index) => (
+          <button key={entry.id} ref={node => { controlRefs.current[index] = node; }}
+            type="button" role="tab" id={`tab-${entry.id}`} aria-controls={`panel-${entry.id}`}
+            aria-selected={index === active} tabIndex={index === active ? 0 : -1}
+            onClick={() => pick(index)} onKeyDown={onTabKey}>
+            <span aria-hidden="true">0{index + 1}</span> {entry.name}
+          </button>
+        ))}
+      </div>
+      {manualCases.map((entry, index) => index === active
+        ? <article role="tabpanel" key={entry.id} id={`panel-${entry.id}`} aria-labelledby={`tab-${entry.id}`}
+            className={`case-dossier case-dossier-${item.id} shell`}>
+            <header className="case-dossier-head">
+              <div className="case-dossier-title">
+                <h3 id="case-name">{item.name}</h3>
+              </div>
+              <dl className="case-facts">
+                <div><dt>Тип</dt><dd>{item.type}</dd></div>
+                <div><dt>Роль</dt><dd>{item.role}</dd></div>
+              </dl>
+            </header>
+            <div className="case-dossier-stage">
+              <figure className="case-dossier-media">
+                <div className="project-viewport"
+                  onTouchStart={event => {
+                    const point = event.changedTouches[0];
+                    start.current = point ? { x: point.clientX, y: point.clientY } : null;
+                  }}
+                  onTouchCancel={() => { start.current = null; }} onTouchEnd={onTouchEnd}>
+                  <CaseMedia key={item.id} item={item} />
+                </div>
+                <figcaption className="project-bar project-bar-bottom">
+                  <span>{item.status}</span>
+                  <button type="button" ref={opener} aria-haspopup="dialog"
+                    onClick={() => { setImageOpen(true); dialog.current?.showModal(); }}>Полный кадр <span aria-hidden="true">↗</span></button>
+                </figcaption>
+              </figure>
+              <aside className="case-dossier-rail" aria-label="Технический разбор">
+                <h4>Технический разбор</h4>
+                <ul>
+                  {item.lines.map(line => (
+                    <li key={line}>
+                      <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="2" /><path d="m6 12 4 4 8-8" /></svg>
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="case-margin-note">{item.annotation}</p>
+              </aside>
+            </div>
+            {(item.demo || item.source) && <div className="case-dossier-actions">
+              {item.demo && <a className="button button-dark" href={item.demo.url} target="_blank" rel="noreferrer">{item.demo.label} <span aria-hidden="true">↗</span></a>}
+              {item.source && <a className="button button-light" href={item.source.url} target="_blank" rel="noreferrer">{item.source.label} <span aria-hidden="true">↗</span></a>}
+            </div>}
+          </article>
+        : <div key={entry.id} id={`panel-${entry.id}`} hidden role="tabpanel" aria-labelledby={`tab-${entry.id}`} />
+      )}
+      <dialog className="media-dialog" ref={dialog} aria-labelledby="case-dialog-title"
+        onClose={() => { setImageOpen(false); opener.current?.focus(); }}
+        onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
+        <div className="media-dialog-bar">
+          <strong id="case-dialog-title">{item.name} / Полный кадр</strong>
+          <button type="button" autoFocus onClick={() => dialog.current?.close()} aria-label="Закрыть просмотр">× Закрыть</button>
         </div>
-
-        <div className="case-stage-nav shell" onKeyDown={onKeyDown}>
-          <div className="case-progress" aria-live="polite">
-            <strong>0{active + 1}</strong><span>/ 03</span>
-            <i aria-hidden="true"><b style={{ width: `${((active + 1) / manualCases.length) * 100}%` }} /></i>
-          </div>
-
-          <div aria-label="Выбрать проект" className="case-pages" role="group">
-            {manualCases.map((currentCase, index) => (
-              <button
-                key={currentCase.id}
-                type="button"
-                className={`page-case${active === index ? " active" : ""}`}
-                aria-current={active === index ? "true" : undefined}
-                onClick={() => select(index)}
-              >
-                <span>0{index + 1}</span> {currentCase.name}
-              </button>
-            ))}
-          </div>
-
-          <div className="arrow-nav">
-            <button type="button" aria-label="Предыдущий кейс" onClick={() => select(active - 1)}>←</button>
-            <span>0{active + 1} / 03</span>
-            <button type="button" aria-label="Следующий кейс" onClick={() => select(active + 1)}>→</button>
-          </div>
-        </div>
-
-        <article className={`case-dossier case-dossier-${item.id} shell`} key={item.id}>
-          <header className="case-dossier-head">
-            <div className="case-dossier-title">
-              <span className="eyebrow">0{active + 1} / PROJECT DOSSIER</span>
-              <h2 id="case-name">{item.name}</h2>
-            </div>
-
-            <div className="case-dossier-meta">
-              <div><span>ТИП</span><strong>{item.type}</strong></div>
-              <div><span>РОЛЬ</span><strong>{item.role}</strong></div>
-              <div><span>СТАТУС</span><strong>{item.status}</strong></div>
-            </div>
-          </header>
-
-          <div className="case-dossier-stage">
-            <div className="case-dossier-media">
-              <div className="project-bar" aria-hidden="true">
-                <span>PROJECT / 0{active + 1}</span>
-                <span>{item.chrome}</span>
-              </div>
-              <div className="project-viewport" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-                <CaseMedia item={item} />
-                <button
-                  type="button"
-                  className="preview-open"
-                  aria-label={"Открыть полный кадр проекта " + item.name}
-                  onClick={() => dialogRef.current?.showModal()}
-                />
-              </div>
-              <div className="project-bar project-bar-bottom">
-                <span>{item.mediaCaption}</span>
-                <button
-                  type="button"
-                  ref={expandRef}
-                  onClick={() => dialogRef.current?.showModal()}
-                  aria-haspopup="dialog"
-                >
-                  ПОЛНЫЙ КАДР ↗
-                </button>
-              </div>
-            </div>
-
-            <aside className="case-dossier-rail">
-              <div className="case-dossier-status">
-                <span>ПРОВЕРЕНО ПО ИСХОДНИКАМ</span>
-                <strong>{item.mobileProof}</strong>
-              </div>
-
-              <div className="case-dossier-analysis">
-                <span className="case-dossier-label">ТЕХНИЧЕСКИЙ РАЗБОР</span>
-                {item.lines.map((line, index) => (
-                  <div className="case-dossier-line" key={line}>
-                    <span
-                      className={"check" + (item.id === "sirius" && index === 2 ? " outline" : "")}
-                      aria-hidden="true"
-                    >
-                      {item.id === "sirius" && index === 2 ? (
-                        <svg viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
-                      ) : (
-                        <svg viewBox="0 0 24 24"><path d="M4 13l5 5L20 6" /></svg>
-                      )}
-                    </span>
-                    <span>{line}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="case-dossier-note">
-                <b>{item.annotationTech.join(" ")}</b>
-                <p>{item.mobileNote}</p>
-              </div>
-            </aside>
-          </div>
-
-          <footer className="case-dossier-foot">
-            <div className="case-dossier-actions">
-              {item.source && (
-                <a className="button button-dark" href={item.source.url} rel="noreferrer" target="_blank">
-                  {item.source.label} <span>↗</span>
-                </a>
-              )}
-              {item.demo && (
-                <a className="button button-light" href={item.demo.url} rel="noreferrer" target="_blank">
-                  {item.demo.label} <span>↗</span>
-                </a>
-              )}
-            </div>
-            <div className="case-dossier-footnote">
-              <span>0{active + 1} / 03</span>
-              <p>{item.disclaimer}</p>
-            </div>
-          </footer>
-        </article>
-      </section>
-
-      <ProjectImageDialog
-        item={item}
-        dialogRef={dialogRef}
-        onClose={() => expandRef.current?.focus()}
-      />
-    </>
+        {imageOpen && <div className="media-dialog-scroll"><img src={item.media.full} alt={item.mediaAlt} decoding="async" /></div>}
+        <div className="media-dialog-foot"><a href={item.media.full} target="_blank" rel="noreferrer">Открыть файл ↗</a></div>
+      </dialog>
+    </section>
   );
 }

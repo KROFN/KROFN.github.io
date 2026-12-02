@@ -14,7 +14,7 @@ for (const name of ["laniakea","karataeva"]) {
     for (const match of matching) assert.ok((await stat(resolve(root,"projects",match[0]))).size>5000, match[0]+" missing");
   }
 }
-assert.ok(content.includes("НЕ ОПУБЛИКОВАН"));
+assert.match(content, /На кадре: арт-концепт Dark Editorial/);
 assert.ok(!content.includes("https://laniakea-api.pages.dev"), "Unverified live URL not permitted");
 const css=await readFile(resolve("src/sites/manual/ManualSite.css"),"utf8");
 assert.ok(css.includes("body[data-route=\"manual\"]::before"), "Legacy pseudo background must be disabled");

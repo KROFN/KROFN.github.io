@@ -3,7 +3,7 @@ import { resolve, join } from "node:path";
 
 const dist = resolve("dist");
 const indexPath = join(dist, "index.html");
-// vite-plugin-singlefile rewrites public links as ./..., which breaks icons on /work/ and /creative/.
+// Normalize against root so alternate entry paths resolve the same icons.
 const original = (await readFile(indexPath, "utf8")).replace(
   /href="\.\/(favicon\.ico|favicon-32x32\.png|icon-192\.png|favicon\.svg\?v=1|apple-touch-icon\.png)"/g,
   'href="/$1"',
@@ -79,6 +79,7 @@ for (const page of pages) {
 }
 
 const fallback = original.replace(/<title>[\s\S]*?<\/title>/, "<title>KROFN — Страница не найдена</title>")
+  .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/>/, '<meta name="description" content="Запрошенная страница портфолио KROFN не найдена." />')
   .replace("</head>", '    <meta name="robots" content="noindex,nofollow" />\n  </head>');
 await writeFile(join(dist, "404.html"), fallback);
 
