@@ -212,7 +212,7 @@ a {
   }
 }
 body[data-route="work"] {
-  --blue: #193ee3;
+  --work-accent: #612ad5;
   --gutter: clamp(18px, 3vw, 64px);
   --gap: clamp(18px, 2vw, 40px);
   --line: #c8c9cd;
@@ -224,7 +224,7 @@ html:has(.page-work) {
   background: #fcfcfc;
 }
 body[data-route="work"] ::selection {
-  background: var(--blue);
+  background: var(--work-accent);
   color: white;
 }
 body[data-route="work"] :focus-visible {
@@ -264,7 +264,7 @@ body[data-route="work"] .lang-option {
   color: #68696c;
 }
 body[data-route="work"] .lang-option.is-active {
-  color: var(--blue);
+  color: var(--work-accent);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -304,7 +304,7 @@ body[data-route="work"] .topbar a:hover,
 .mast svg {
   grid-column: span 7;
   width: 100%;
-  color: var(--blue);
+  color: var(--work-accent);
 }
 .mast > div {
   grid-column: 9/-1;
@@ -318,7 +318,7 @@ body[data-route="work"] .topbar a:hover,
 }
 .estimate {
   display: inline-block;
-  color: var(--blue);
+  color: var(--work-accent);
   font-weight: 700;
   border-bottom: 1px solid;
 }
@@ -358,7 +358,7 @@ body[data-route="work"] .topbar a:hover,
   background: #afd3c3;
 }
 [data-project="laniakea"] .print {
-  background: #313535;
+  background: #332d29;
   color: white;
 }
 .print img {
@@ -461,7 +461,7 @@ html:has(dialog[open]) {
   font-size: 1.24em;
 }
 #contact {
-  background: var(--blue);
+  background: var(--work-accent);
   color: white;
   margin-inline: calc(-1 * var(--gutter));
   padding: 5vw var(--gutter) 26px;
@@ -485,7 +485,7 @@ html:has(dialog[open]) {
 }
 .work-page .handle:hover {
   text-decoration: none;
-  color: #dfe4ff;
+  color: #ebe3ff;
 }
 .credits {
   border-top: 1px solid #ffffff80;

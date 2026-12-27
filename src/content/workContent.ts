@@ -29,6 +29,7 @@ const workProjects: WorkProjectItem[] = [
   {
     id: "laniakea",
     image: "/img/laniakea.jpg",
+    demoUrl: "https://laniakea-api.pages.dev/",
     repoUrl: "https://github.com/KROFN",
   },
   {
@@ -82,8 +83,8 @@ export const features: Feature[] = [
     id: "laniakea",
     title: { ru: "Ланиакея", en: "Laniakea" },
     description: {
-      ru: "Собственный проект. Сделал интерфейс настройки ИИ на русском и английском. Графику рисую кодом в SVG.",
-      en: "A personal project. I built a bilingual interface for configuring an AI assistant and wrote the code that generates the SVG artwork.",
+      ru: "Мой проект для разработчиков. Собрал каталог ИИ-моделей и инструкции по подключению к API на русском и английском.",
+      en: "My own project for developers. I built the AI model catalog and API setup guides in English and Russian.",
     },
   },
 ];
