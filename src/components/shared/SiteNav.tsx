@@ -21,27 +21,57 @@ export default function SiteNav({ active }: SiteNavProps) {
     lang === "ru"
       ? [
           { href: active === "work" ? "#cases" : "/#cases", label: "Проекты" },
-          { href: active === "work" ? "#agencies" : "/#agencies", label: "Агентствам" },
-          { href: active === "work" ? "#process" : "/#process", label: "Процесс" },
-          { href: active === "work" ? "#contact" : "/#contact", label: "Контакт" },
+          {
+            href: active === "work" ? "#agencies" : "/#agencies",
+            label: "Агентствам",
+          },
+          {
+            href: active === "work" ? "#process" : "/#process",
+            label: "Процесс",
+          },
+          {
+            href: active === "work" ? "#contact" : "/#contact",
+            label: "Контакт",
+          },
         ]
       : [
           { href: active === "work" ? "#cases" : "/#cases", label: "Work" },
-          { href: active === "work" ? "#agencies" : "/#agencies", label: "Agencies" },
-          { href: active === "work" ? "#process" : "/#process", label: "Process" },
-          { href: active === "work" ? "#contact" : "/#contact", label: "Contact" },
+          {
+            href: active === "work" ? "#agencies" : "/#agencies",
+            label: "Agencies",
+          },
+          {
+            href: active === "work" ? "#process" : "/#process",
+            label: "Process",
+          },
+          {
+            href: active === "work" ? "#contact" : "/#contact",
+            label: "Contact",
+          },
         ];
 
   return (
-    <header className={`topbar ${scrolled ? "is-scrolled" : ""}`}>
+    <header id="top" className={`topbar ${scrolled ? "is-scrolled" : ""}`}>
       <div className="topbar-inner">
-        <a className="topbar-brand" href="/">
-          KROFN
+        <a className="topbar-brand" href={active === "work" ? "#top" : "/"}>
+          {active === "work"
+            ? lang === "ru"
+              ? "Сергей Красковский"
+              : "Sergey Kraskovsky"
+            : "KROFN"}
         </a>
 
-        <nav className="topbar-links" aria-label={lang === "ru" ? "Навигация" : "Main navigation"}>
+        <nav
+          className="topbar-links"
+          aria-label={lang === "ru" ? "Навигация" : "Main navigation"}
+        >
           {navItems.map((item) => (
-            <a key={item.href} href={item.href} className="topbar-link">
+            <a
+              key={item.href}
+              href={item.href}
+              target={active === "work" ? undefined : "_self"}
+              className="topbar-link"
+            >
               {item.label}
             </a>
           ))}

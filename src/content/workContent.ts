@@ -7,7 +7,12 @@ export const contacts = {
   github: "https://github.com/KROFN",
 };
 
-export type WorkProjectId = ProjectId | "sirius" | "laniakea" | "mitta" | "smart-otdelka";
+export type WorkProjectId =
+  | ProjectId
+  | "sirius"
+  | "laniakea"
+  | "mitta"
+  | "smart-otdelka";
 
 export interface WorkProjectItem extends Omit<ProjectItem, "id" | "repoUrl"> {
   id: WorkProjectId;
@@ -41,352 +46,116 @@ const workProjects: WorkProjectItem[] = [
   ...projects,
 ];
 
-export interface WorkCaseCopy {
+type Translation = Record<Locale, string>;
+interface Feature {
   id: WorkProjectId;
-  title: string;
-  meta: string;
-  summary: string;
-  stack: string;
+  title: Translation;
+  description: Translation;
 }
 
-export interface WorkArchiveLink {
-  id: WorkProjectId;
-  title: string;
-  note: string;
-}
+export const features: Feature[] = [
+  {
+    id: "sirius",
+    title: { ru: "SIRIUS", en: "SIRIUS" },
+    description: {
+      ru: "Инициативный концепт для фотостудии в Торжке. Вынес цены за 30 и 60 минут и запись в WhatsApp на первый экран.",
+      en: "Self-initiated concept for a photo studio in Torzhok. I put rates for 30 and 60 minutes and the WhatsApp booking link on the first screen.",
+    },
+  },
+  {
+    id: "p0",
+    title: { ru: "Лак и Точка", en: "Lak & Tochka" },
+    description: {
+      ru: "Прототип сайта маникюрной студии. Собрал прайс по услугам и добавил запись с телефона. Переходы сделал на GSAP.",
+      en: "A nail studio prototype. I grouped prices by service, built the mobile booking flow and animated transitions with GSAP.",
+    },
+  },
+  {
+    id: "p3",
+    title: { ru: "Fincross", en: "Fincross" },
+    description: {
+      ru: "Финансовый кроссворд на React. Связал подсказки с клетками на поле, добавил таймер, проверку ответов и подсчёт очков.",
+      en: "A finance crossword in React. I linked each clue to the grid and built the timer, answer checker and scoring system.",
+    },
+  },
+  {
+    id: "laniakea",
+    title: { ru: "Ланиакея", en: "Laniakea" },
+    description: {
+      ru: "Собственный проект. Сделал интерфейс настройки ИИ на русском и английском. Графику рисую кодом в SVG.",
+      en: "A personal project. I built a bilingual interface for configuring an AI assistant and wrote the code that generates the SVG artwork.",
+    },
+  },
+];
 
-export interface WorkFormatItem {
-  title: string;
-  description: string;
-  deliverable: string;
-}
+export const archive: { id: WorkProjectId; title: Translation }[] = [
+  {
+    id: "mitta",
+    title: {
+      ru: "MITTA · Инициативный концепт",
+      en: "MITTA · Self-initiated concept",
+    },
+  },
+  { id: "smart-otdelka", title: { ru: "Смарт-Отделка", en: "Smart Otdelka" } },
+  { id: "p2", title: { ru: "IMGIFTED FEST", en: "IMGIFTED FEST" } },
+];
 
-export interface WorkStepItem {
-  number: string;
-  title: string;
-  text: string;
-}
-
-export interface WorkCopy {
-  hero: {
-    subtext: string;
-    cta: string;
-  };
-  cases: {
-    title: string;
-    intro: string;
-    demoLabel: string;
-    codeLabel: string;
-    archiveLabel: string;
-    items: WorkCaseCopy[];
-    archive: WorkArchiveLink[];
-  };
-  agencies: {
-    title: string;
-    intro: string;
-    primaryTitle: string;
-    primaryText: string;
-    primaryPoints: string[];
-    secondaryTitle: string;
-    secondaryText: string;
-    secondaryPoints: string[];
-    formats: WorkFormatItem[];
-  };
-  process: {
-    title: string;
-    intro: string;
-    steps: WorkStepItem[];
-  };
-  contact: {
-    title: string;
-    text: string;
-    cta: string;
-    checklistTitle: string;
-    checklist: string[];
-    githubLabel: string;
-    labLabel: string;
-  };
-  footer: {
-    author: string;
-    rights: string;
-  };
-}
-
-export const workContent: Record<Locale, WorkCopy> = {
+export const workContent = {
   ru: {
-    hero: {
-      subtext: "Собираю сайты и интерфейсы по Figma. Работаю под вашим брендом, сдаю код в Git или запускаю сайт на вашем хостинге.",
-      cta: "Оценить макет в Telegram",
-    },
-    cases: {
-      title: "Избранные проекты",
-      intro:
-        "Четыре показательные работы: от редакционного лендинга и AI-интерфейса до интерактивной веб-игры. В каждом проекте доступны живое демо или код.",
-      demoLabel: "Живое демо",
-      codeLabel: "Исходный код",
-      archiveLabel: "Другие демо:",
-      items: [
-        {
-          id: "sirius",
-          title: "SIRIUS",
-          meta: "Инициативный концепт, редакционный лендинг",
-          summary:
-            "Крупная типографика, портрет и коралловые акценты на светлом фоне. Сетка адаптируется к экранам от 360 пикселей.",
-          stack: "HTML, CSS, TypeScript, адаптив 360px+",
-        },
-        {
-          id: "laniakea",
-          title: "Ланиакея",
-          meta: "Авторский продукт, интерфейс AI-платформы",
-          summary:
-            "Продуктовый фронтенд с процедурной векторной графикой, переключением языков RU/EN и строгой контрастной дизайн-системой.",
-          stack: "JavaScript, SVG, CSS-архитектура, RU/EN",
-        },
-        {
-          id: "p3",
-          title: "Fincross",
-          meta: "Интерактивное веб-приложение",
-          summary:
-            "Игровая логика, таймер, проверка ответов и подсчёт очков в лёгком одностраничном интерфейсе с мгновенным откликом.",
-          stack: "React, TypeScript, Vite",
-        },
-        {
-          id: "p0",
-          title: "Лак и Точка",
-          meta: "Посадочная страница с анимацией",
-          summary:
-            "Коммерческий прототип с GSAP-переходами, структурированным прайс-листом и прямым сценарием записи с мобильных устройств.",
-          stack: "React, Vite, GSAP",
-        },
-      ],
-      archive: [
-        { id: "mitta", title: "MITTA", note: "инициативный концепт" },
-        { id: "smart-otdelka", title: "Смарт-Отделка", note: "калькулятор и лендинг" },
-        { id: "p2", title: "IMGIFTED FEST", note: "сайт мероприятия" },
-      ],
-    },
-    agencies: {
-      title: "Для агентств и прямых клиентов",
-      intro:
-        "Пришлите ссылку на Figma и дату запуска в Telegram. Уточню детали и назову сроки и стоимость до начала работы.",
-      primaryTitle: "Под вашим брендом",
-      primaryText:
-        "Подпишу NDA и подключусь к вашей команде. Общение с клиентом остаётся за вами. Закрытые проекты в портфолио не попадают.",
-      primaryPoints: [
-        "Оценка макета в Figma и ТЗ за 15–30 минут в Telegram",
-        "Чистый компонентный код в ваш GitHub или GitLab по вашему styleguide",
-        "Pixel-perfect вёрстка и проверка адаптива на 360px, 390px и десктопе",
-        "Готовность к натяжке на бэкенд, PHP или CMS без переписывания",
-      ],
-      secondaryTitle: "Стек и инженерная база",
-      secondaryText:
-        "Беру как точечные фронтенд-задачи, так и полную сборку сайта под ключ с деплоем и передачей исходников.",
-      secondaryPoints: [
-        "React 19, TypeScript, Vite, чистый HTML5 и современный CSS",
-        "Плавные интерфейсные анимации на CSS и GSAP с учётом reduced-motion",
-        "Интеграция форм, квизов, калькуляторов и Telegram-уведомлений",
-        "Оптимизация скорости загрузки, мета-тегов и OpenGraph",
-      ],
-      formats: [
-        {
-          title: "Точечные доработки",
-          description: "Исправление вёрстки, адаптива, багов интерфейса или добавление новых секций и форм.",
-          deliverable: "PR или архив с проверкой на мобильных",
-        },
-        {
-          title: "Лендинг под запуск",
-          description: "Вёрстка по готовому макету Figma или сборка посадочной страницы с нуля под рекламу.",
-          deliverable: "Сайт, деплой и все исходники",
-        },
-        {
-          title: "Многостраничный сайт",
-          description: "Корпоративный сайт, каталог или веб-инструмент со сложной сеткой и интерактивом.",
-          deliverable: "Код под ваш бэкенд или хостинг",
-        },
-      ],
-    },
-    process: {
-      title: "Как проходит работа",
-      intro: "Прозрачный цикл от ссылки на макет до готового кода в вашем репозитории.",
-      steps: [
-        {
-          number: "1",
-          title: "Разбор задачи",
-          text: "Изучаю Figma, референсы или ТЗ. Сразу фиксирую объём, сроки и стоимость без скрытых доплат.",
-        },
-        {
-          number: "2",
-          title: "Сборка и адаптив",
-          text: "Собираю интерфейс с чистой семантикой, аккуратной типографикой и проверкой всех брейкпоинтов.",
-        },
-        {
-          number: "3",
-          title: "Демо на стенде",
-          text: "Присылаю живую тестовую ссылку. Быстро вносим правки до полного совпадения с макетом.",
-        },
-        {
-          number: "4",
-          title: "Передача и запуск",
-          text: "Заливаю код в ваш Git или выкладываю на хостинг. Все права и исходники остаются у вас.",
-        },
-      ],
-    },
-    contact: {
-      title: "Начать проект",
-      text: "Напишите в Telegram с короткой вводной или ссылкой на Figma. Разберу задачу и предложу конкретный план и сроки.",
-      cta: "Написать @krofn_dev в Telegram",
-      checklistTitle: "Что удобно прислать сразу",
-      checklist: [
-        "Ссылку на макет в Figma, текущий сайт или короткое описание задачи",
-        "Нужный стек или формат сдачи (React, HTML/CSS, Git-репозиторий)",
-        "Желаемые сроки запуска или дедлайн студии",
-      ],
-      githubLabel: "GitHub",
-      labLabel: "Архив экспериментов",
-    },
-    footer: {
-      author: "Сергей Красковский",
-      rights: "2026, KROFN",
-    },
+    headline: "Фронтенд для агентств и бизнеса",
+    pitch:
+      "Верстаю по Figma, собираю интерфейсы на React. Могу подключиться к вашей команде под её брендом.",
+    quote: "Оценить макет в Telegram",
+    zoom: "Увеличить",
+    close: "Закрыть",
+    demo: "Открыть сайт",
+    code: "Код",
+    more: "Ещё демо",
+    agency: "Работа с агентствами",
+    terms: "White-label и NDA",
+    privacy:
+      "Общение с заказчиком остаётся за вами. Если нужен NDA, подпишу его до доступа к макетам. Без вашего согласия проект здесь не появится.",
+    scope: "От правки до запуска",
+    delivery:
+      "Могу поправить мобильную вёрстку в вашем репозитории, собрать лендинг или взять на себя фронтенд сайта целиком.",
+    process: "Как сдаю работу",
+    handoff:
+      "Сначала согласуем объём, стоимость и срок. Покажу сборку по тестовой ссылке, чтобы вы проверили её с телефона и компьютера. После правок отправлю pull request или разверну сайт на вашем хостинге.",
+    contact: "Сколько стоит ваш проект?",
+    brief:
+      "Пришлите ссылку на Figma и дату запуска. Для быстрой оценки укажите, какие страницы нужны и что уже готово.",
+    author: "Сергей Красковский",
+    creative: "Творческий архив",
+    up: "Наверх",
   },
   en: {
-    hero: {
-      subtext: "I turn Figma designs into responsive sites and apps under your brand. I can hand off the code in Git or deploy to your hosting.",
-      cta: "Get a quote on Telegram",
-    },
-    cases: {
-      title: "Selected work",
-      intro:
-        "Four representative builds spanning editorial landing pages, an AI product interface, and interactive web apps. Each includes live proof or code.",
-      demoLabel: "Live demo",
-      codeLabel: "Source code",
-      archiveLabel: "More demos:",
-      items: [
-        {
-          id: "sirius",
-          title: "SIRIUS",
-          meta: "Self-initiated concept, editorial landing page",
-          summary:
-            "A responsive editorial layout built around a portrait, oversized type and coral accents. The grid scales down to 360px.",
-          stack: "HTML, CSS, TypeScript, 360px+ responsive",
-        },
-        {
-          id: "laniakea",
-          title: "Laniakea",
-          meta: "Original product, AI platform interface",
-          summary:
-            "Product frontend featuring procedural vector artwork, bilingual RU/EN architecture, and a high-contrast dark design system.",
-          stack: "JavaScript, SVG, CSS architecture, RU/EN",
-        },
-        {
-          id: "p3",
-          title: "Fincross",
-          meta: "Interactive web game",
-          summary:
-            "Interactive crossword app with answer validation, timer state, and scoring built as a fast single-page React and TypeScript interface.",
-          stack: "React, TypeScript, Vite",
-        },
-        {
-          id: "p0",
-          title: "Lak and Point",
-          meta: "Animated service landing page",
-          summary:
-            "Commercial landing prototype combining calibrated GSAP motion, structured pricing, and a frictionless mobile booking flow.",
-          stack: "React, Vite, GSAP",
-        },
-      ],
-      archive: [
-        { id: "mitta", title: "MITTA", note: "self-initiated concept" },
-        { id: "smart-otdelka", title: "Smart Finishing", note: "calculator landing" },
-        { id: "p2", title: "IMGIFTED FEST", note: "event platform" },
-      ],
-    },
-    agencies: {
-      title: "For agencies and direct clients",
-      intro:
-        "Direct communication with the engineer writing your code. Send a Figma link on Telegram and get a clear timeline and quote fast.",
-      primaryTitle: "White-Label and NDA subcontracting for studios",
-      primaryText:
-        "I join your production flow quietly as an external frontend engineer. No direct client contact and strict NDA compliance on studio projects.",
-      primaryPoints: [
-        "Fast Figma and spec estimates in 15 to 30 minutes via Telegram",
-        "Clean component code delivered directly to your GitHub or GitLab",
-        "Pixel-accurate layout tested at 360px, 390px, and desktop widths",
-        "Ready for backend, PHP, or CMS integration without rework",
-      ],
-      secondaryTitle: "Stack and engineering scope",
-      secondaryText:
-        "Available for focused frontend tickets as well as complete website builds from Figma to deployment.",
-      secondaryPoints: [
-        "React 19, TypeScript, Vite, semantic HTML5, and modern CSS",
-        "Calibrated CSS and GSAP motion respecting prefers-reduced-motion",
-        "Forms, interactive calculators, quizzes, and Telegram lead routing",
-        "Fast load performance, clean metadata, and OpenGraph previews",
-      ],
-      formats: [
-        {
-          title: "Targeted fixes and features",
-          description: "Responsive layout repairs, UI polish, new landing sections, and form integrations.",
-          deliverable: "Output: clean PR or ready-to-deploy files",
-        },
-        {
-          title: "Campaign landing page",
-          description: "Figma-to-code implementation or complete landing build tailored for paid traffic.",
-          deliverable: "Output: fast live page plus full source code",
-        },
-        {
-          title: "Multi-page site or web tool",
-          description: "Company website, showcase, or interactive frontend tool with structured architecture.",
-          deliverable: "Output: maintainable codebase ready for your stack",
-        },
-      ],
-    },
-    process: {
-      title: "How the work goes",
-      intro: "A straightforward four-step workflow from Figma link to repository handoff.",
-      steps: [
-        {
-          number: "1",
-          title: "Scope review",
-          text: "Review Figma, references, or brief. Lock exact scope, timeline, and budget up front.",
-        },
-        {
-          number: "2",
-          title: "Build and responsive QA",
-          text: "Implement semantic layout, crisp typography, and verify behavior across mobile and desktop.",
-        },
-        {
-          number: "3",
-          title: "Staging preview",
-          text: "Share a live preview link for quick visual review and final polish.",
-        },
-        {
-          number: "4",
-          title: "Git handoff or deploy",
-          text: "Deliver clean source code to your repository or deploy to hosting with full ownership.",
-        },
-      ],
-    },
-    contact: {
-      title: "Start a project",
-      text: "Send a short note or Figma link on Telegram. I will reply with a clear estimate and next steps.",
-      cta: "Message @krofn_dev on Telegram",
-      checklistTitle: "Helpful details to include",
-      checklist: [
-        "Link to Figma, current website, or short task summary",
-        "Target stack or delivery format (React, HTML/CSS, Git repo)",
-        "Desired launch window or agency deadline",
-      ],
-      githubLabel: "GitHub",
-      labLabel: "Creative archive",
-    },
-    footer: {
-      author: "Sergey Kraskovsky",
-      rights: "2026, KROFN",
-    },
+    headline: "Frontend for agencies and businesses",
+    pitch:
+      "I turn Figma designs into websites and build React interfaces. I can join your team under your brand.",
+    quote: "Get a quote on Telegram",
+    zoom: "Enlarge",
+    close: "Close",
+    demo: "Visit site",
+    code: "Code",
+    more: "More demos",
+    agency: "Working with agencies",
+    terms: "White-label and NDA",
+    privacy:
+      "You manage the client relationship. I can sign an NDA before seeing the designs. I only publish work here with your permission.",
+    scope: "From fixes to launch",
+    delivery:
+      "I can fix a mobile layout in your repo, build a landing page or handle the frontend for an entire site.",
+    process: "Review and handoff",
+    handoff:
+      "We agree on scope, cost and timing first. I send a preview link so you can test the build on your phone and desktop. After revisions, I open a pull request or deploy to your hosting.",
+    contact: "Need a project estimate?",
+    brief:
+      "Send your Figma link and launch date. For a quick estimate, include the pages you need and what’s ready.",
+    author: "Sergey Kraskovsky",
+    creative: "Creative archive",
+    up: "Back to top",
   },
 };
-
 export function getWorkProject(id: WorkProjectId): WorkProjectItem | undefined {
   return workProjects.find((project) => project.id === id);
 }
