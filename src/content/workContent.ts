@@ -3,39 +3,34 @@ import type { Locale, ProjectId, ProjectItem } from "../types/portfolio";
 
 export const contacts = {
   telegram: "https://t.me/krofn_dev",
+  telegramHandle: "@krofn_dev",
   github: "https://github.com/KROFN",
 };
 
-interface WorkServiceCopy {
-  title: string;
-  outcome: string;
-  deliverables: string[];
-}
+export type WorkProjectId = ProjectId | "sirius" | "laniakea" | "mitta" | "smart-otdelka";
 
-interface WorkServiceMoreCopy {
-  title: string;
-  text: string;
-  cta: string;
-}
-
-type WorkProjectId = ProjectId | "mitta" | "sirius" | "smart-otdelka";
-
-type WorkProjectItem = Omit<ProjectItem, "id"> & {
+export interface WorkProjectItem extends Omit<ProjectItem, "id" | "repoUrl"> {
   id: WorkProjectId;
-};
+  repoUrl?: string;
+}
 
 const workProjects: WorkProjectItem[] = [
-  {
-    id: "mitta",
-    image: "/img/mitta.jpg",
-    demoUrl: "https://krofn.ru/mitta-test/",
-    repoUrl: "https://github.com/KROFN/mitta-test",
-  },
   {
     id: "sirius",
     image: "/img/sirius.jpg",
     demoUrl: "https://krofn.ru/sirius-test/",
     repoUrl: "https://github.com/KROFN/sirius-test",
+  },
+  {
+    id: "laniakea",
+    image: "/img/laniakea.jpg",
+    repoUrl: "https://github.com/KROFN",
+  },
+  {
+    id: "mitta",
+    image: "/img/mitta.jpg",
+    demoUrl: "https://krofn.ru/mitta-test/",
+    repoUrl: "https://github.com/KROFN/mitta-test",
   },
   {
     id: "smart-otdelka",
@@ -46,555 +41,369 @@ const workProjects: WorkProjectItem[] = [
   ...projects,
 ];
 
-interface WorkExampleCopy {
+export interface WorkCaseCopy {
   id: WorkProjectId;
   title: string;
-  task: string;
-  built: string;
-  result: string;
-  status: string;
-  role: string;
+  meta: string;
+  summary: string;
+  stack: string;
 }
 
-interface WorkProcessStep {
+export interface WorkArchiveLink {
+  id: WorkProjectId;
+  title: string;
+  note: string;
+}
+
+export interface WorkFormatItem {
+  title: string;
+  description: string;
+  deliverable: string;
+}
+
+export interface WorkStepItem {
+  number: string;
   title: string;
   text: string;
-  output: string;
 }
 
-interface WorkCopy {
-  navAria: string;
+export interface WorkCopy {
   hero: {
     headline: string;
     subtext: string;
-    telegramCta: string;
-    projectsCta: string;
-    panelAria: string;
-    facts: string[];
-  };
-  sections: {
-    services: { kicker: string; title: string; intro: string };
-    examples: { kicker: string; title: string; intro: string };
-    partners: { kicker: string; title: string; intro: string };
-    process: { kicker: string; title: string; intro: string };
-    estimate: { kicker: string; title: string; intro: string };
-    contact: { kicker: string; title: string; intro: string };
-  };
-
-  labels: {
-    task: string;
-    built: string;
-    result: string;
-    role: string;
-    output: string;
-  };
-  services: WorkServiceCopy[];
-  servicesMore: WorkServiceMoreCopy;
-  examples: WorkExampleCopy[];
-  partners: { title: string; text: string; bullets: string[]; cta: string };
-  process: WorkProcessStep[];
-  estimate: {
-    intro: string;
-    tiers: {
-      name: string;
-      description: string;
-      output: string;
-    }[];
-    factorsTitle: string;
-    factors: string[];
-    ctaText: string;
     cta: string;
+    availability: string;
+    showcaseTitle: string;
+    showcaseNote: string;
+    showcaseLink: string;
+  };
+  cases: {
+    title: string;
+    intro: string;
+    demoLabel: string;
+    codeLabel: string;
+    archiveLabel: string;
+    items: WorkCaseCopy[];
+    archive: WorkArchiveLink[];
+  };
+  agencies: {
+    title: string;
+    intro: string;
+    primaryTitle: string;
+    primaryText: string;
+    primaryPoints: string[];
+    secondaryTitle: string;
+    secondaryText: string;
+    secondaryPoints: string[];
+    formats: WorkFormatItem[];
+  };
+  process: {
+    title: string;
+    intro: string;
+    steps: WorkStepItem[];
   };
   contact: {
-    leadTitle: string;
-    leadSubtitle: string;
-    response: string;
+    title: string;
+    text: string;
+    cta: string;
+    checklistTitle: string;
     checklist: string[];
-    note: string;
+    githubLabel: string;
+    labLabel: string;
   };
-  buttons: {
-    demo: string;
-    code: string;
-    telegram: string;
-    discuss: string;
+  footer: {
+    author: string;
+    rights: string;
   };
 }
 
 export const workContent: Record<Locale, WorkCopy> = {
   ru: {
-    navAria: "Коммерческие услуги KROFN",
     hero: {
-      headline: "Разрабатываю сайты и веб-инструменты для бизнеса",
+      headline: "Сайты и веб-интерфейсы для студий и бизнеса",
       subtext:
-        "Лендинги, многостраничные сайты и доработки. Работаю напрямую и подключаюсь к проектам агентств и специалистов по рекламе — от готового макета до технического запуска.",
-      telegramCta: "Обсудить задачу",
-      projectsCta: "Посмотреть работы",
-      panelAria: "Коротко о работе",
-      facts: [
-        "Ответ в течение дня",
-        "Лендинги / многостраничные сайты",
-        "По ТЗ или с нуля",
-        "Исходники и передача",
-      ],
+        "Верстаю и собираю проекты на React, TypeScript и чистом CSS. Подключаюсь к командам агентств по White-Label или веду запуск целиком.",
+      cta: "Написать в Telegram",
+      availability: "Открыт к субподряду и новым задачам. Отвечаю в Telegram в течение часа.",
+      showcaseTitle: "SIRIUS",
+      showcaseNote: "Инициативный концепт, тёмная редакционная вёрстка",
+      showcaseLink: "Открыть демо",
     },
-    sections: {
-      services: {
-        kicker: "02 / Что делаю",
-        title: "Услуги",
-        intro:
-          "От лендинга и доработок до небольших инструментов. Договоримся о результате до начала работы.",
-      },
-      examples: {
-        kicker: "01 / Работы",
-        title: "Избранные проекты",
-        intro:
-          "Демонстрационные работы и авторские проекты. Для каждого — моя роль и проверяемый результат.",
-      },
-      partners: {
-        kicker: "03 / Сотрудничество",
-        title: "Для агентств и специалистов по рекламе",
-        intro: "Можно передать отдельную задачу, готовый макет или согласованный участок разработки.",
-      },
-      process: {
-        kicker: "04 / Процесс",
-        title: "Как проходит работа",
-        intro:
-          "Путь от сырого описания до результата, который можно передать и показать.",
-      },
-      estimate: {
-        kicker: "05 / Бюджет",
-        title: "Оценка и бюджет",
-        intro:
-          "Оценка зависит от объёма, сроков и того, насколько глубоко нужно собирать задачу.",
-      },
-      contact: {
-        kicker: "06 / Контакт",
-        title: "Начать проект",
-        intro:
-          "Пришли короткое описание — я помогу разложить задачу и понять следующий шаг.",
-      },
-    },
-    labels: {
-      task: "Фокус",
-      built: "Реализация",
-      result: "Результат",
-      role: "Моя роль",
-      output: "Выход",
-    },
-    services: [
-      {
-        title: "Сайты и лендинги",
-        outcome: "Адаптивные страницы для представления услуг, продуктов и рекламных кампаний.",
-        deliverables: ["структура и вёрстка", "адаптив под мобильные", "публикация и исходники"],
-      },
-      {
-        title: "Доработки и интеграции",
-        outcome: "Подключаюсь к существующему сайту, чтобы исправить конкретную проблему или добавить функцию.",
-        deliverables: ["исправление интерфейсов", "формы и сценарии обращения", "интеграции — по согласованному ТЗ"],
-      },
-      {
-        title: "Инструменты и автоматизация",
-        outcome: "Небольшие веб-инструменты, скрипты и автоматизация повторяющихся задач.",
-        deliverables: ["рабочий инструмент", "проверка сценариев", "инструкция и код"],
-      },
-      {
-        title: "Дизайн и презентации",
-        outcome: "Дополнительная визуальная помощь: оформление, презентации и материалы для показа.",
-        deliverables: ["структура и визуальный стиль", "макеты", "экспорт PPTX / PDF"],
-      },
-    ],
-    servicesMore: {
-      title: "Индивидуальная задача",
-      text: "Если проект не вписывается в эти форматы — напиши, и я помогу разобраться, как его лучше собрать.",
-      cta: "Обсудить проект",
-    },
-    examples: [
-      {
-        id: "mitta",
-        title: "МИТТА",
-        status: "Инициативный концепт · онлайн-демо",
-        role: "Исследование структуры, UX/UI, frontend и многостраничный каталог.",
-        task: "Предпродажный концепт онлайн-витрины для регионального мебельного магазина с большим физическим шоурумом.",
-        built: "Главная, каталог по категориям, карточки товаров, страницы магазина, доставки и контактов, адаптив и прямые сценарии связи.",
-        result: "Рабочее многостраничное демо с навигацией по ассортименту и демонстрационной публикацией, закрытой от индексации.",
-      },
-      {
-        id: "sirius",
-        title: "SIRIUS",
-        status: "Инициативный концепт · онлайн-демо",
-        role: "Структура, арт-дирекшн, UI и адаптивный frontend.",
-        task: "Концепт сайта фотостудии с двумя основными сценариями: аренда пространства и съёмка под ключ.",
-        built: "Лендинг с ценами, услугами, портфолио, responsive-изображениями и быстрыми сценариями записи через WhatsApp / VK.",
-        result: "Полностью опубликованное desktop/mobile демо, подготовленное для финальной актуализации контента и запуска.",
-      },
-      {
-        id: "smart-otdelka",
-        title: "Смарт-Отделка",
-        status: "Демо-проект · доступен сайт",
-        role: "Структура страницы, UI, frontend и калькулятор.",
-        task: "Концепт посадочной страницы для услуг ремонта с понятным сценарием обращения.",
-        built: "Адаптивный интерфейс, разделы услуг, калькулятор и ссылка на обращение в Telegram.",
-        result: "Рабочее демо с переходом от изучения услуг к заявке. Коммерческая конверсия не измерялась.",
-      },
-      {
-        id: "p0",
-        title: "Лак и Точка",
-        status: "Авторский концепт · онлайн-демо",
-        role: "Визуальная система, анимация, адаптивный frontend.",
-        task: "Прототип beauty-лендинга с сочетанием атмосферы и практичной информации.",
-        built: "Главный экран, анимации, прайс-лист и сценарий записи.",
-        result: "Готовый frontend-концепт; опубликованные показатели продаж не заявляются.",
-      },
-      {
-        id: "p2",
-        title: "IMGIFTED FEST",
-        status: "Демонстрационная работа · онлайн-демо",
-        role: "Структура, визуальная подача, адаптивная вёрстка.",
-        task: "Страница мероприятия с афишной подачей и расписанием категорий.",
-        built: "Секции дней, категорий выступлений и навигация по программе.",
-        result: "Собран демонстрационный интерфейс для просмотра программы на разных экранах.",
-      },
-      {
-        id: "p3",
-        title: "FINCROSS",
-        status: "Авторский веб-проект · онлайн-демо",
-        role: "Интерактивный frontend и логика игрового сценария.",
-        task: "Веб-игра с проверкой ответов и управлением состоянием раунда.",
-        built: "Игровой интерфейс, таймер, проверка ответов и очки.",
-        result: "Реализован самостоятельный интерактивный сценарий на React и TypeScript.",
-      },
-    ],
-    partners: {
-      title: "Техническая часть — на мне",
-      text: "Работаю с заказчиками напрямую или в связке с вашей командой. Подхожу для отдельной страницы, доработки существующего сайта или разработки по готовому дизайну.",
-      bullets: [
-        "Получаю ТЗ, макет или ссылку на текущий сайт; уточняю границы задачи.",
-        "Согласуем результат, срок и критерии приёмки до начала.",
-        "Передаю исходники и инструкции; дополнительные изменения оцениваем отдельно.",
-        "Формат общения, NDA и работа под брендом агентства — по договорённости.",
-      ],
-      cta: "Прислать задачу на оценку",
-    },
-    process: [
-      {
-        title: "Бриф",
-        text: "Понимаем задачу, аудиторию, срок и формат результата.",
-        output: "короткое ТЗ",
-      },
-      {
-        title: "Структура",
-        text: "Собираю логику, порядок блоков и ключевые акценты.",
-        output: "план / скелет",
-      },
-      {
-        title: "Черновик",
-        text: "Показываю первый визуальный вариант и направление.",
-        output: "версия для согласования",
-      },
-      {
-        title: "Финал и правки",
-        text: "Довожу дизайн, тексты, адаптив или сборку.",
-        output: "финальная версия",
-      },
-      {
-        title: "Передача",
-        text: "Отдаю файлы, ссылки и короткие инструкции.",
-        output: "результат, которым можно пользоваться",
-      },
-    ],
-    estimate: {
+    cases: {
+      title: "Избранные проекты",
       intro:
-        "Я не называю цену вслепую: сначала смотрю задачу, материалы и нужный результат, затем предлагаю понятную оценку.",
-      tiers: [
+        "Четыре показательные работы: от редакционного лендинга и AI-интерфейса до интерактивной веб-игры. В каждом проекте доступны живое демо или код.",
+      demoLabel: "Живое демо",
+      codeLabel: "Исходный код",
+      archiveLabel: "Другие демо:",
+      items: [
         {
-          name: "Быстрая доработка",
-          description:
-            "Небольшие правки, визуальная чистка, доработка презентации или сайта.",
-          output: "фиксированный объём, быстрая оценка после описания.",
+          id: "sirius",
+          title: "SIRIUS",
+          meta: "Инициативный концепт, редакционный лендинг",
+          summary:
+            "Сложная тёмная сетка, выверенная типографика и чистая адаптивная вёрстка под десктоп и мобильные экраны без тяжёлых фреймворков.",
+          stack: "HTML, CSS, TypeScript, адаптив 360px+",
         },
         {
-          name: "Полная сборка",
-          description:
-            "Презентации, лендинги и визуальная упаковка с нуля.",
-          output: "структура, визуальное направление, финальные файлы.",
+          id: "laniakea",
+          title: "Ланиакея",
+          meta: "Авторский продукт, интерфейс AI-платформы",
+          summary:
+            "Продуктовый фронтенд с процедурной векторной графикой, переключением языков RU/EN и строгой контрастной дизайн-системой.",
+          stack: "JavaScript, SVG, CSS-архитектура, RU/EN",
         },
         {
-          name: "Сложный проект",
-          description:
-            "Платформы, автоматизация, CLI/TUI-инструменты, плагины, админ-потоки.",
-          output: "сначала бриф, затем понятная оценка объёма.",
+          id: "p3",
+          title: "Fincross",
+          meta: "Интерактивное веб-приложение",
+          summary:
+            "Игровая логика, таймер, проверка ответов и подсчёт очков в лёгком одностраничном интерфейсе с мгновенным откликом.",
+          stack: "React, TypeScript, Vite",
+        },
+        {
+          id: "p0",
+          title: "Лак и Точка",
+          meta: "Посадочная страница с анимацией",
+          summary:
+            "Коммерческий прототип с GSAP-переходами, структурированным прайс-листом и прямым сценарием записи с мобильных устройств.",
+          stack: "React, Vite, GSAP",
         },
       ],
-      factorsTitle: "На оценку влияет:",
-      factors: [
-        "срочность",
-        "количество слайдов / страниц / экранов",
-        "готовность текста и материалов",
-        "сложность визуального стиля",
-        "нужна ли разработка, анимация, адаптив, админка или автоматизация",
+      archive: [
+        { id: "mitta", title: "MITTA", note: "инициативный концепт" },
+        { id: "smart-otdelka", title: "Смарт-Отделка", note: "калькулятор и лендинг" },
+        { id: "p2", title: "IMGIFTED FEST", note: "сайт мероприятия" },
       ],
-      ctaText:
-        "Не уверен, к какому формату относится задача? Напиши — разложу по объёму.",
-      cta: "Обсудить проект",
+    },
+    agencies: {
+      title: "Для агентств и прямых клиентов",
+      intro:
+        "Работаю напрямую без прослоек-менеджеров: скидываете ссылку на Figma в Telegram и быстро получаете точную оценку сроков и стоимости.",
+      primaryTitle: "Субподряд для веб-студий по White-Label и NDA",
+      primaryText:
+        "Подключаюсь как внешний фронтенд-разработчик в контуре вашей студии. Не выхожу на вашего клиента напрямую и не публикую закрытые проекты.",
+      primaryPoints: [
+        "Оценка макета в Figma и ТЗ за 15–30 минут в Telegram",
+        "Чистый компонентный код в ваш GitHub или GitLab по вашему styleguide",
+        "Pixel-perfect вёрстка и проверка адаптива на 360px, 390px и десктопе",
+        "Готовность к натяжке на бэкенд, PHP или CMS без переписывания",
+      ],
+      secondaryTitle: "Стек и инженерная база",
+      secondaryText:
+        "Беру как точечные фронтенд-задачи, так и полную сборку сайта под ключ с деплоем и передачей исходников.",
+      secondaryPoints: [
+        "React 19, TypeScript, Vite, чистый HTML5 и современный CSS",
+        "Плавные интерфейсные анимации на CSS и GSAP с учётом reduced-motion",
+        "Интеграция форм, квизов, калькуляторов и Telegram-уведомлений",
+        "Оптимизация скорости загрузки, мета-тегов и OpenGraph",
+      ],
+      formats: [
+        {
+          title: "Точечные доработки",
+          description: "Исправление вёрстки, адаптива, багов интерфейса или добавление новых секций и форм.",
+          deliverable: "Выход: чистый PR или архив с проверкой на мобильных",
+        },
+        {
+          title: "Лендинг под запуск",
+          description: "Вёрстка по готовому макету Figma или сборка посадочной страницы с нуля под рекламу.",
+          deliverable: "Выход: быстрый сайт, деплой и все исходники",
+        },
+        {
+          title: "Многостраничный сайт",
+          description: "Корпоративный сайт, каталог или веб-инструмент со сложной сеткой и интерактивом.",
+          deliverable: "Выход: структурированный код под ваш бэкенд или хостинг",
+        },
+      ],
+    },
+    process: {
+      title: "Как проходит работа",
+      intro: "Прозрачный цикл от ссылки на макет до готового кода в вашем репозитории.",
+      steps: [
+        {
+          number: "1",
+          title: "Разбор задачи",
+          text: "Изучаю Figma, референсы или ТЗ. Сразу фиксирую объём, сроки и стоимость без скрытых доплат.",
+        },
+        {
+          number: "2",
+          title: "Сборка и адаптив",
+          text: "Собираю интерфейс с чистой семантикой, аккуратной типографикой и проверкой всех брейкпоинтов.",
+        },
+        {
+          number: "3",
+          title: "Демо на стенде",
+          text: "Присылаю живую тестовую ссылку. Быстро вносим правки до полного совпадения с макетом.",
+        },
+        {
+          number: "4",
+          title: "Передача и запуск",
+          text: "Заливаю код в ваш Git или выкладываю на хостинг. Все права и исходники остаются у вас.",
+        },
+      ],
     },
     contact: {
-      leadTitle: "Расскажи о задаче",
-      leadSubtitle:
-        "Я помогу разобраться, что можно сделать, и предложу, как лучше собрать проект.",
-      response: "Для старта пришли:",
+      title: "Начать проект",
+      text: "Напишите в Telegram с короткой вводной или ссылкой на Figma. Разберу задачу и предложу конкретный план и сроки.",
+      cta: "Написать @krofn_dev в Telegram",
+      checklistTitle: "Что удобно прислать сразу",
       checklist: [
-        "Что нужно сделать",
-        "Дедлайн и примерный объём",
-        "Материалы и референсы",
+        "Ссылку на макет в Figma, текущий сайт или короткое описание задачи",
+        "Нужный стек или формат сдачи (React, HTML/CSS, Git-репозиторий)",
+        "Желаемые сроки запуска или дедлайн студии",
       ],
-      note:
-        "Обычно отвечаю в течение дня, если не горит дедлайн по другому проекту.",
+      githubLabel: "GitHub",
+      labLabel: "Архив экспериментов",
     },
-    buttons: {
-      demo: "Демо",
-      code: "Код",
-      telegram: "Написать в Telegram",
-      discuss: "Обсудить проект",
+    footer: {
+      author: "Сергей Красковский",
+      rights: "2026, KROFN",
     },
   },
   en: {
-    navAria: "KROFN commercial services",
     hero: {
-      headline: "I build websites and web tools for businesses",
+      headline: "Websites and interfaces for agencies and founders",
       subtext:
-        "Landing pages, multi-page sites and targeted improvements. I work directly with clients or join agency and ad-specialist projects — from an existing design to launch.",
-      telegramCta: "Discuss a task",
-      projectsCta: "See work",
-      panelAria: "Work quick facts",
-      facts: [
-        "Reply within a day",
-        "Landing / multi-page websites",
-        "From brief or existing design",
-        "Source code and handoff",
-      ],
+        "Production frontend in React, TypeScript, and modern CSS. Plugging into agency teams under White-Label or shipping standalone launches.",
+      cta: "Message on Telegram",
+      availability: "Available for agency subcontracting and new builds. Replies within an hour.",
+      showcaseTitle: "SIRIUS",
+      showcaseNote: "Initiative concept, dark editorial layout",
+      showcaseLink: "Open live demo",
     },
-    sections: {
-      services: {
-        kicker: "02 / What I do",
-        title: "Services",
-        intro:
-          "From landing pages and improvements to small tools. Scope and outcome are agreed upfront.",
-      },
-      examples: {
-        kicker: "01 / Selected work",
-        title: "Projects",
-        intro:
-          "Concepts and independent projects, with an explicit role and a verifiable deliverable.",
-      },
-      partners: {
-        kicker: "03 / Collaboration",
-        title: "For agencies and advertising specialists",
-        intro: "Bring an individual task, an existing design or a scoped development assignment.",
-      },
-      process: {
-        kicker: "04 / Process",
-        title: "How the work goes",
-        intro:
-          "The path from a raw description to a result you can hand off and present.",
-      },
-      estimate: {
-        kicker: "05 / Budget",
-        title: "Estimate and budget",
-        intro:
-          "The estimate depends on scope, timing and how deeply the task needs to be shaped.",
-      },
-      contact: {
-        kicker: "06 / Contact",
-        title: "Start a project",
-        intro:
-          "Send a short description and I will help break down the task and next step.",
-      },
-    },
-    labels: {
-      task: "Focus",
-      built: "Implementation",
-      result: "Result",
-      role: "My role",
-      output: "Output",
-    },
-    services: [
-      {
-        title: "Websites and landing pages",
-        outcome: "Responsive pages for services, products and advertising campaigns.",
-        deliverables: ["structure and frontend", "mobile layouts", "deployment and source files"],
-      },
-      {
-        title: "Website improvements",
-        outcome: "I join an existing project to solve a specific issue or add a feature.",
-        deliverables: ["UI fixes", "forms and inquiry flows", "integrations scoped in the brief"],
-      },
-      {
-        title: "Tools and automation",
-        outcome: "Small web tools, scripts and workflow automation.",
-        deliverables: ["working tool", "tested flows", "instructions and code"],
-      },
-      {
-        title: "Design and presentations",
-        outcome: "Additional visual work: materials, decks and layouts for presenting ideas.",
-        deliverables: ["structure and visual direction", "layouts", "PPTX / PDF exports"],
-      },
-    ],
-    servicesMore: {
-      title: "Custom task",
-      text: "If the project does not fit these formats, message me and I will help figure out the best way to shape it.",
-      cta: "Discuss project",
-    },
-    examples: [
-      {
-        id: "mitta",
-        title: "MITTA",
-        status: "Initiative concept · live demo",
-        role: "Information architecture, UX/UI, frontend and multi-page catalog.",
-        task: "A pre-sale online storefront concept for a regional furniture retailer with a large physical showroom.",
-        built: "Homepage, category catalog, product pages, store, delivery and contact pages, responsive layouts and direct inquiry flows.",
-        result: "A working multi-page demo with product discovery and a non-indexed demonstration deployment.",
-      },
-      {
-        id: "sirius",
-        title: "SIRIUS",
-        status: "Initiative concept · live demo",
-        role: "Structure, art direction, UI and responsive frontend.",
-        task: "A photography-studio website concept built around two primary journeys: studio rental and a full photo-session service.",
-        built: "Landing page with pricing, services, portfolio, responsive imagery and fast WhatsApp / VK contact flows.",
-        result: "A fully published desktop/mobile demo prepared for final content refresh and launch.",
-      },
-      {
-        id: "smart-otdelka",
-        title: "Smart-Finishing",
-        status: "Concept demo · live preview",
-        role: "Page structure, interface, frontend and calculator.",
-        task: "A landing-page concept for renovation services with a clear inquiry path.",
-        built: "Responsive layout, service sections, calculator and Telegram contact link.",
-        result: "A working demo from service discovery to inquiry; conversion was not measured.",
-      },
-      {
-        id: "p0",
-        title: "Lak and Point",
-        status: "Independent concept · live demo",
-        role: "Visual system, motion and responsive frontend.",
-        task: "Beauty landing-page concept balancing visual identity with essential details.",
-        built: "Hero, animation, price-list section and booking flow.",
-        result: "A frontend concept; no commercial performance metrics claimed.",
-      },
-      {
-        id: "p2",
-        title: "IMGIFTED FEST",
-        status: "Demonstration project · live demo",
-        role: "Structure, editorial visual direction and responsive layout.",
-        task: "A poster-like event page with readable categories and schedule.",
-        built: "Day sections, category blocks and program navigation.",
-        result: "A demonstration interface for viewing the program across screen sizes.",
-      },
-      {
-        id: "p3",
-        title: "FINCROSS",
-        status: "Independent web project · live demo",
-        role: "Interactive frontend and round-state logic.",
-        task: "A browser game with answer validation and round management.",
-        built: "Game interface, timer, answer checks and scoring.",
-        result: "A standalone interactive flow built with React and TypeScript.",
-      },
-    ],
-    partners: {
-      title: "I handle the technical execution",
-      text: "I work directly with clients or as part of your delivery process. Suitable for individual pages, targeted improvements or development from an existing design.",
-      bullets: [
-        "Share a brief, design or current website; we clarify scope.",
-        "Agree on deliverables, timing and acceptance before work starts.",
-        "Source code and handoff notes are included; added scope is quoted separately.",
-        "Communication model, NDA and white-label work are subject to agreement.",
-      ],
-      cta: "Send a task for estimation",
-    },
-    process: [
-      {
-        title: "Brief",
-        text: "We clarify the task, audience, deadline and result format.",
-        output: "short brief",
-      },
-      {
-        title: "Structure",
-        text: "I shape the logic, block order and key accents.",
-        output: "plan / skeleton",
-      },
-      {
-        title: "Draft",
-        text: "I show the first visual version and direction.",
-        output: "version for approval",
-      },
-      {
-        title: "Final and revisions",
-        text: "I refine the design, copy, responsive layout or build.",
-        output: "final version",
-      },
-      {
-        title: "Handoff",
-        text: "I provide files, links and short instructions.",
-        output: "a result you can use",
-      },
-    ],
-    estimate: {
+    cases: {
+      title: "Selected work",
       intro:
-        "I do not name a price blindly: first I look at the task, materials and needed result, then offer a clear estimate.",
-      tiers: [
+        "Four representative builds spanning editorial landing pages, an AI product interface, and interactive web apps. Each includes live proof or code.",
+      demoLabel: "Live demo",
+      codeLabel: "Source code",
+      archiveLabel: "More demos:",
+      items: [
         {
-          name: "Quick refinement",
-          description:
-            "Small edits, visual cleanup, deck or website refinement.",
-          output: "fixed scope, quick estimate after a description.",
+          id: "sirius",
+          title: "SIRIUS",
+          meta: "Initiative concept, editorial landing page",
+          summary:
+            "Dark editorial grid, disciplined typography, and responsive layout across desktop and mobile viewports without bloated runtime dependencies.",
+          stack: "HTML, CSS, TypeScript, 360px+ responsive",
         },
         {
-          name: "Full build",
-          description:
-            "Presentations, landing pages and visual packaging from scratch.",
-          output: "structure, visual direction, final files.",
+          id: "laniakea",
+          title: "Laniakea",
+          meta: "Original product, AI platform interface",
+          summary:
+            "Product frontend featuring procedural vector artwork, bilingual RU/EN architecture, and a high-contrast dark design system.",
+          stack: "JavaScript, SVG, CSS architecture, RU/EN",
         },
         {
-          name: "Complex project",
-          description:
-            "Platforms, automation, CLI/TUI tools, plugins, admin flows.",
-          output: "brief first, then a clear scope estimate.",
+          id: "p3",
+          title: "Fincross",
+          meta: "Interactive web game",
+          summary:
+            "Interactive crossword app with answer validation, timer state, and scoring built as a fast single-page React and TypeScript interface.",
+          stack: "React, TypeScript, Vite",
+        },
+        {
+          id: "p0",
+          title: "Lak and Point",
+          meta: "Animated service landing page",
+          summary:
+            "Commercial landing prototype combining calibrated GSAP motion, structured pricing, and a frictionless mobile booking flow.",
+          stack: "React, Vite, GSAP",
         },
       ],
-      factorsTitle: "The estimate depends on:",
-      factors: [
-        "urgency",
-        "number of slides / pages / screens",
-        "readiness of copy and materials",
-        "complexity of the visual style",
-        "whether development, animation, responsive layout, admin tools or automation are needed",
+      archive: [
+        { id: "mitta", title: "MITTA", note: "initiative concept" },
+        { id: "smart-otdelka", title: "Smart Finishing", note: "calculator landing" },
+        { id: "p2", title: "IMGIFTED FEST", note: "event platform" },
       ],
-      ctaText:
-        "Not sure which format fits your task? Message me — I will break down the scope.",
-      cta: "Discuss project",
+    },
+    agencies: {
+      title: "For agencies and direct clients",
+      intro:
+        "Direct communication with the engineer writing your code. Send a Figma link on Telegram and get a clear timeline and quote fast.",
+      primaryTitle: "White-Label and NDA subcontracting for studios",
+      primaryText:
+        "I join your production flow quietly as an external frontend engineer. No direct client contact and strict NDA compliance on studio projects.",
+      primaryPoints: [
+        "Fast Figma and spec estimates in 15 to 30 minutes via Telegram",
+        "Clean component code delivered directly to your GitHub or GitLab",
+        "Pixel-accurate layout tested at 360px, 390px, and desktop widths",
+        "Ready for backend, PHP, or CMS integration without rework",
+      ],
+      secondaryTitle: "Stack and engineering scope",
+      secondaryText:
+        "Available for focused frontend tickets as well as complete website builds from Figma to deployment.",
+      secondaryPoints: [
+        "React 19, TypeScript, Vite, semantic HTML5, and modern CSS",
+        "Calibrated CSS and GSAP motion respecting prefers-reduced-motion",
+        "Forms, interactive calculators, quizzes, and Telegram lead routing",
+        "Fast load performance, clean metadata, and OpenGraph previews",
+      ],
+      formats: [
+        {
+          title: "Targeted fixes and features",
+          description: "Responsive layout repairs, UI polish, new landing sections, and form integrations.",
+          deliverable: "Output: clean PR or ready-to-deploy files",
+        },
+        {
+          title: "Campaign landing page",
+          description: "Figma-to-code implementation or complete landing build tailored for paid traffic.",
+          deliverable: "Output: fast live page plus full source code",
+        },
+        {
+          title: "Multi-page site or web tool",
+          description: "Company website, showcase, or interactive frontend tool with structured architecture.",
+          deliverable: "Output: maintainable codebase ready for your stack",
+        },
+      ],
+    },
+    process: {
+      title: "How the work goes",
+      intro: "A straightforward four-step workflow from Figma link to repository handoff.",
+      steps: [
+        {
+          number: "1",
+          title: "Scope review",
+          text: "Review Figma, references, or brief. Lock exact scope, timeline, and budget up front.",
+        },
+        {
+          number: "2",
+          title: "Build and responsive QA",
+          text: "Implement semantic layout, crisp typography, and verify behavior across mobile and desktop.",
+        },
+        {
+          number: "3",
+          title: "Staging preview",
+          text: "Share a live preview link for quick visual review and final polish.",
+        },
+        {
+          number: "4",
+          title: "Git handoff or deploy",
+          text: "Deliver clean source code to your repository or deploy to hosting with full ownership.",
+        },
+      ],
     },
     contact: {
-      leadTitle: "Tell me about the task",
-      leadSubtitle:
-        "I will help figure out what is realistic and suggest how to shape the project.",
-      response: "To start, send:",
+      title: "Start a project",
+      text: "Send a short note or Figma link on Telegram. I will reply with a clear estimate and next steps.",
+      cta: "Message @krofn_dev on Telegram",
+      checklistTitle: "Helpful details to include",
       checklist: [
-        "What needs to be done",
-        "Deadline and approximate scope",
-        "Materials and references",
+        "Link to Figma, current website, or short task summary",
+        "Target stack or delivery format (React, HTML/CSS, Git repo)",
+        "Desired launch window or agency deadline",
       ],
-      note:
-        "I usually reply within a day unless I am on a deadline.",
+      githubLabel: "GitHub",
+      labLabel: "Creative archive",
     },
-    buttons: {
-      demo: "Demo",
-      code: "Code",
-      telegram: "Message on Telegram",
-      discuss: "Discuss project",
+    footer: {
+      author: "Sergey Kraskovsky",
+      rights: "2026, KROFN",
     },
   },
 };
 
-export function getWorkProject(id: WorkProjectId) {
+export function getWorkProject(id: WorkProjectId): WorkProjectItem | undefined {
   return workProjects.find((project) => project.id === id);
 }

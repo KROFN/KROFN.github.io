@@ -14,8 +14,8 @@ const pages = [
   {
     route: "/",
     file: "index.html",
-    title: "KROFN — Creative & Work | Портфолио",
-    description: "KROFN — разработка сайтов и веб-инструментов, авторские проекты и визуальные эксперименты. Выберите Work для сотрудничества или Creative для портфолио.",
+    title: "KROFN | Фронтенд-разработка для агентств и бизнеса",
+    description: "Коммерческая фронтенд-разработка для digital-агентств и бизнеса: промо-сайты, сложный UI, верстка из Figma и White-Label подряд под NDA.",
     image: "/img/krofn-og.jpg",
   },
   {

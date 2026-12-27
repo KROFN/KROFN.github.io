@@ -20,19 +20,27 @@ const STORAGE_KEY = "sergey-portfolio-lang";
 const LangContext = createContext<LangContextValue | null>(null);
 
 function resolveInitialLang(): Locale {
-  const stored = window.localStorage.getItem(STORAGE_KEY);
-  if (stored === "ru" || stored === "en") {
-    return stored;
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    if (stored === "ru" || stored === "en") {
+      return stored;
+    }
+  } catch {
+    // ignore storage errors
   }
 
-  return window.navigator.language.toLowerCase().startsWith("en") ? "en" : "ru";
+  return "ru";
 }
 
 export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLang] = useState<Locale>(resolveInitialLang);
 
   useEffect(() => {
-    window.localStorage.setItem(STORAGE_KEY, lang);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, lang);
+    } catch {
+      // ignore storage errors
+    }
     document.documentElement.lang = portfolioContent[lang].htmlLang;
   }, [lang]);
 

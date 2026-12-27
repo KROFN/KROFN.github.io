@@ -1,344 +1,255 @@
-import { useEffect, useRef, type MouseEvent, type ReactNode } from "react";
-import { gsap } from "gsap";
 import { useLang } from "../../context/LangContext";
 import { contacts, getWorkProject, workContent } from "../../content/workContent";
-import { useEnvironmentFlags } from "../../hooks/useEnvironmentFlags";
-
-function WorkSection({
-  id,
-  kicker,
-  title,
-  intro,
-  children,
-}: {
-  id: string;
-  kicker: string;
-  title: string;
-  intro?: string;
-  children: ReactNode;
-}) {
-  return (
-    <section id={id} className="work-section section-shell">
-      <div className="work-section-head" data-work-reveal>
-        <span>{kicker}</span>
-        <h2>{title}</h2>
-        {intro ? <p>{intro}</p> : null}
-      </div>
-      {children}
-    </section>
-  );
-}
 
 export default function WorkSite() {
   const { lang } = useLang();
-  const { reducedMotion } = useEnvironmentFlags();
   const copy = workContent[lang];
-  const siteRef = useRef<HTMLElement>(null);
-  const scrollToProjects = (event: MouseEvent<HTMLAnchorElement>) => {
-    event.preventDefault();
-    event.stopPropagation();
-
-    const projects = document.getElementById("cases");
-
-    if (!projects) {
-      return;
-    }
-
-    window.history.replaceState({}, "", "#cases");
-    window.scrollTo({
-      top: projects.offsetTop,
-      left: 0,
-      behavior: "smooth",
-    });
-  };
-
-  useEffect(() => {
-    if (!siteRef.current) {
-      return;
-    }
-
-    const revealTargets = siteRef.current.querySelectorAll<HTMLElement>("[data-work-reveal]");
-
-    if (!revealTargets.length) {
-      return;
-    }
-
-    if (reducedMotion) {
-      gsap.set(revealTargets, {
-        y: 0,
-        autoAlpha: 1,
-        clearProps: "transform,opacity,visibility",
-      });
-      return;
-    }
-
-    const context = gsap.context(() => {
-      gsap.fromTo(
-        "[data-work-reveal]",
-        {
-          y: 22,
-          autoAlpha: 0,
-        },
-        {
-          y: 0,
-          autoAlpha: 1,
-          duration: 0.72,
-          stagger: 0.07,
-          ease: "power3.out",
-          clearProps: "transform,opacity,visibility",
-        },
-      );
-    }, siteRef);
-
-    return () => context.revert();
-  }, [reducedMotion]);
+  const heroProject = getWorkProject("sirius");
 
   return (
-    <main ref={siteRef} className="work-site">
-        <section className="work-hero section-shell">
-          <div className="work-hero-content">
-            <h1 data-work-reveal>{copy.hero.headline}</h1>
-            <p data-work-reveal>{copy.hero.subtext}</p>
-            <div className="work-hero-actions" data-work-reveal>
-              <a href={contacts.telegram} className="work-button is-primary">
-                {copy.hero.telegramCta}
-              </a>
+    <main className="work-page">
+      <section className="hero-band">
+        <div className="work-container hero-inner">
+          <div className="hero-header">
+            <h1>{copy.hero.headline}</h1>
+            <p className="hero-subtext">{copy.hero.subtext}</p>
+            <div className="hero-action-block">
               <a
-                href="#cases"
-                className="work-button"
-                onClickCapture={scrollToProjects}
+                href={contacts.telegram}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-primary"
               >
-                {copy.hero.projectsCta}
+                {copy.hero.cta}
               </a>
-            </div>
-            <div className="work-hero-trust" aria-label={copy.hero.panelAria} data-work-reveal>
-              {copy.hero.facts.map((fact) => (
-                <div key={fact}>{fact}</div>
-              ))}
+              <p className="hero-availability">{copy.hero.availability}</p>
             </div>
           </div>
-        </section>
 
-        <WorkSection
-          id="cases"
-          kicker={copy.sections.examples.kicker}
-          title={copy.sections.examples.title}
-          intro={copy.sections.examples.intro}
-        >
-          <div className="work-example-list">
-            {copy.examples.map((example, index) => {
-              const project = getWorkProject(example.id);
+          {heroProject ? (
+            <div className="hero-stage">
+              <div className="hero-stage-frame">
+                <img
+                  src={heroProject.image}
+                  alt={`${copy.hero.showcaseTitle} interface preview`}
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+              <div className="hero-stage-bar">
+                <div className="hero-stage-meta">
+                  <strong>{copy.hero.showcaseTitle}</strong>
+                  <span>{copy.hero.showcaseNote}</span>
+                </div>
+                {heroProject.demoUrl ? (
+                  <a
+                    href={heroProject.demoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-link"
+                  >
+                    {copy.hero.showcaseLink} ↗
+                  </a>
+                ) : null}
+              </div>
+            </div>
+          ) : null}
+        </div>
+      </section>
 
+      <section id="cases" className="work-section">
+        <div className="work-container">
+          <div className="section-head">
+            <h2>{copy.cases.title}</h2>
+            <p>{copy.cases.intro}</p>
+          </div>
+
+          <div className="cases-grid">
+            {copy.cases.items.map((item) => {
+              const project = getWorkProject(item.id);
               return (
-                <article key={example.id} className="work-example" data-work-reveal>
-                  <div className="work-example-media">
+                <article key={item.id} className="case-item">
+                  <div className="case-media">
                     {project ? (
-                      <img src={project.image} alt={`${example.title} preview`} />
+                      <img
+                        src={project.image}
+                        alt={`${item.title} preview`}
+                        loading="lazy"
+                        decoding="async"
+                      />
                     ) : null}
                   </div>
-                  <div className="work-example-copy">
-                    <span>{String(index + 1).padStart(2, "0")}</span>
-                    <h3>{example.title}</h3>
-                    <p className="work-case-status">{example.status}</p>
-                    <p className="work-case-lead">{example.task}</p>
-                    <ul className="work-case-points">
-                      <li>
-                        <strong>{copy.labels.role}</strong>
-                        <span>{example.role}</span>
-                      </li>
-                      <li>
-                        <strong>{copy.labels.built}</strong>
-                        <span>{example.built}</span>
-                      </li>
-                      <li>
-                        <strong>{copy.labels.result}</strong>
-                        <span>{example.result}</span>
-                      </li>
-                    </ul>
-                    <div className="work-example-links">
-                      {project?.demoUrl ? (
-                        <a
-                          href={project.demoUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="is-primary-link"
-                        >
-                          {copy.buttons.demo}
-                        </a>
-                      ) : null}
-                      {project?.repoUrl ? (
-                        <a href={project.repoUrl} target="_blank" rel="noreferrer">
-                          {copy.buttons.code}
-                        </a>
-                      ) : null}
+                  <div className="case-body">
+                    <div className="case-top">
+                      <h3>{item.title}</h3>
+                      <span className="case-meta">{item.meta}</span>
+                    </div>
+                    <p className="case-summary">{item.summary}</p>
+                    <div className="case-foot">
+                      <span className="case-stack">{item.stack}</span>
+                      <div className="case-links">
+                        {project?.demoUrl ? (
+                          <a
+                            href={project.demoUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-link"
+                          >
+                            {copy.cases.demoLabel} ↗
+                          </a>
+                        ) : null}
+                        {project?.repoUrl ? (
+                          <a
+                            href={project.repoUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-link is-muted"
+                          >
+                            {copy.cases.codeLabel}
+                          </a>
+                        ) : null}
+                      </div>
                     </div>
                   </div>
                 </article>
               );
             })}
           </div>
-        </WorkSection>
 
-        <WorkSection
-          id="services"
-          kicker={copy.sections.services.kicker}
-          title={copy.sections.services.title}
-          intro={copy.sections.services.intro}
-        >
-          <div className="work-service-grid">
-            {copy.services.map((service) => (
-              <article key={service.title} className="work-card" data-work-reveal>
-                <div className="work-card-top">
-                  <h3>{service.title}</h3>
-                  <p>{service.outcome}</p>
-                </div>
-                <ul>
-                  {service.deliverables.map((deliverable) => (
-                    <li key={deliverable}>{deliverable}</li>
+          <div className="cases-archive">
+            <span className="cases-archive-label">{copy.cases.archiveLabel}</span>
+            <div className="cases-archive-links">
+              {copy.cases.archive.map((entry) => {
+                const project = getWorkProject(entry.id);
+                if (!project?.demoUrl) {
+                  return null;
+                }
+                return (
+                  <a
+                    key={entry.id}
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="archive-link"
+                  >
+                    <strong>{entry.title}</strong>
+                    <span>({entry.note})</span>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="agencies" className="work-section">
+        <div className="work-container">
+          <div className="section-head">
+            <h2>{copy.agencies.title}</h2>
+            <p>{copy.agencies.intro}</p>
+          </div>
+
+          <div className="bento-surface">
+            <div className="bento-row-top">
+              <div className="bento-cell is-featured">
+                <h3>{copy.agencies.primaryTitle}</h3>
+                <p>{copy.agencies.primaryText}</p>
+                <ul className="plain-list">
+                  {copy.agencies.primaryPoints.map((point) => (
+                    <li key={point}>{point}</li>
                   ))}
                 </ul>
-              </article>
-            ))}
-          </div>
-          <div className="work-service-more" data-work-reveal>
-            <div>
-              <h3>{copy.servicesMore.title}</h3>
-              <p>{copy.servicesMore.text}</p>
-            </div>
-            <a href={contacts.telegram} className="work-button">
-              {copy.servicesMore.cta}
-            </a>
-          </div>
-        </WorkSection>
-
-        <WorkSection
-          id="partners"
-          kicker={copy.sections.partners.kicker}
-          title={copy.sections.partners.title}
-          intro={copy.sections.partners.intro}
-        >
-          <div className="work-partner-panel" data-work-reveal>
-            <div className="work-partner-summary">
-              <h3>{copy.partners.title}</h3>
-              <p>{copy.partners.text}</p>
-              <a
-                href={contacts.telegram}
-                className="work-button is-primary"
-                target="_blank"
-                rel="noreferrer"
-              >
-                {copy.partners.cta}
-              </a>
-            </div>
-            <ul className="work-partner-list">
-              {copy.partners.bullets.map((bullet) => (
-                <li key={bullet}>{bullet}</li>
-              ))}
-            </ul>
-          </div>
-        </WorkSection>
-
-        <WorkSection
-          id="process"
-          kicker={copy.sections.process.kicker}
-          title={copy.sections.process.title}
-          intro={copy.sections.process.intro}
-        >
-          <div className="work-process-grid">
-            {copy.process.map((step, index) => (
-              <article key={step.title} className="work-process-step" data-work-reveal>
-                <span>{String(index + 1).padStart(2, "0")} /</span>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-                <strong>
-                  {copy.labels.output}: {step.output}
-                </strong>
-              </article>
-            ))}
-          </div>
-        </WorkSection>
-
-        <WorkSection
-          id="estimate"
-          kicker={copy.sections.estimate.kicker}
-          title={copy.sections.estimate.title}
-          intro={copy.sections.estimate.intro}
-        >
-          <div className="work-estimate" data-work-reveal>
-            <div className="work-estimate-main">
-              <div className="work-budget-tiers">
-                {copy.estimate.tiers.map((tier) => (
-                  <article key={tier.name} className="work-budget-tier">
-                    <h3>{tier.name}</h3>
-                    <p>{tier.description}</p>
-                    <strong>
-                      {copy.labels.output}: {tier.output}
-                    </strong>
-                  </article>
-                ))}
+              </div>
+              <div className="bento-cell">
+                <h3>{copy.agencies.secondaryTitle}</h3>
+                <p>{copy.agencies.secondaryText}</p>
+                <ul className="plain-list">
+                  {copy.agencies.secondaryPoints.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
               </div>
             </div>
-            <div className="work-estimate-factors">
-              <strong>{copy.estimate.factorsTitle}</strong>
-              <ul>
-                {copy.estimate.factors.map((factor) => (
-                  <li key={factor}>{factor}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="work-estimate-cta">
-              <p>{copy.estimate.ctaText}</p>
-              <a href={contacts.telegram} className="work-button is-primary">
-                {copy.estimate.cta}
-              </a>
+
+            <div className="bento-row-bottom">
+              {copy.agencies.formats.map((format) => (
+                <div key={format.title} className="bento-cell">
+                  <h3>{format.title}</h3>
+                  <p>{format.description}</p>
+                  <p className="bento-deliverable">{format.deliverable}</p>
+                </div>
+              ))}
             </div>
           </div>
-        </WorkSection>
+        </div>
+      </section>
 
-        <WorkSection
-          id="contact"
-          kicker={copy.sections.contact.kicker}
-          title={copy.sections.contact.title}
-          intro={copy.sections.contact.intro}
-        >
-          <div className="work-contact" data-work-reveal>
-            <div className="work-contact-lead">
-              <p className="work-contact-lead-title">
-                {copy.contact.leadTitle}
-              </p>
-              <p className="work-contact-lead-subtitle">
-                {copy.contact.leadSubtitle}
-              </p>
+      <section id="process" className="work-section">
+        <div className="work-container">
+          <div className="section-head">
+            <h2>{copy.process.title}</h2>
+            <p>{copy.process.intro}</p>
+          </div>
+
+          <ol className="process-timeline">
+            {copy.process.steps.map((step) => (
+              <li key={step.number} className="process-step">
+                <span className="process-num">{step.number}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="contact" className="work-section contact-section">
+        <div className="work-container">
+          <div className="contact-grid">
+            <div className="contact-main">
+              <h2>{copy.contact.title}</h2>
+              <p className="contact-text">{copy.contact.text}</p>
+              <a
+                href={contacts.telegram}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-primary"
+              >
+                {copy.contact.cta}
+              </a>
             </div>
-            <div className="work-contact-action">
-              <strong>{copy.contact.response}</strong>
-              <ol className="work-contact-checklist">
+
+            <div className="contact-side">
+              <h3>{copy.contact.checklistTitle}</h3>
+              <ul className="plain-list">
                 {copy.contact.checklist.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
-              </ol>
-              <div className="work-contact-actions">
+              </ul>
+              <div className="contact-secondary-links">
                 <a
-                  href={contacts.telegram}
-                  className="work-button is-primary is-xl is-block has-icon"
+                  href={contacts.github}
                   target="_blank"
                   rel="noreferrer"
+                  className="inline-link"
                 >
-                  <svg
-                    className="work-button-icon"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path d="M21.4 4.2 2.6 10.9c-1 .4-1 1-.2 1.3l4.7 1.5 1.8 5.6c.2.6.1.9.6.9s.6-.3.9-.6l2.3-2.3 4.6 3.4c.9.5 1.5.2 1.7-.8l3-14.3c.3-1.2-.4-1.7-1.8-1.2zM9.8 14.5l7.8-4.9c.4-.2.7 0 .4.4l-6.6 6-.2 2.8-.4-4.3z" />
-                  </svg>
-                  {copy.buttons.telegram}
+                  {copy.contact.githubLabel} ↗
+                </a>
+                <a href="/creative" className="inline-link is-muted">
+                  {copy.contact.labLabel}
                 </a>
               </div>
-              <p className="work-contact-note">{copy.contact.note}</p>
             </div>
           </div>
-        </WorkSection>
+
+          <footer className="work-footer">
+            <span className="work-footer-brand">KROFN</span>
+            <span className="work-footer-meta">
+              {copy.footer.author} · {copy.footer.rights}
+            </span>
+          </footer>
+        </div>
+      </section>
     </main>
   );
 }
