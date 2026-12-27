@@ -1,6 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="KROFN">
-  <rect width="64" height="64" rx="14" fill="#080B12"/>
-  <path d="M17 14H27V50H17Z" fill="#F5F1E8"/>
-  <path d="M29 31L42 14H54L39 32L29 39Z" fill="#F5F1E8"/>
-  <path d="M29 34L38 28L55 50H42Z" fill="#4B7CFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="KROFN">
+  <rect width="160" height="160" rx="34" fill="#612ad5"/>
+  <path fill="white" d="M30 30H60V70L94 30H130L89 76L132 130H95L69 95L60 105V130H30Z"/>
 </svg>
