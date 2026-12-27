@@ -69,13 +69,8 @@ export interface WorkStepItem {
 
 export interface WorkCopy {
   hero: {
-    headline: string;
     subtext: string;
     cta: string;
-    availability: string;
-    showcaseTitle: string;
-    showcaseNote: string;
-    showcaseLink: string;
   };
   cases: {
     title: string;
@@ -120,14 +115,8 @@ export interface WorkCopy {
 export const workContent: Record<Locale, WorkCopy> = {
   ru: {
     hero: {
-      headline: "Сайты и веб-интерфейсы для студий и бизнеса",
-      subtext:
-        "Верстаю и собираю проекты на React, TypeScript и чистом CSS. Подключаюсь к командам агентств по White-Label или веду запуск целиком.",
-      cta: "Написать в Telegram",
-      availability: "Открыт к субподряду и новым задачам. Отвечаю в Telegram в течение часа.",
-      showcaseTitle: "SIRIUS",
-      showcaseNote: "Инициативный концепт, тёмная редакционная вёрстка",
-      showcaseLink: "Открыть демо",
+      subtext: "Собираю сайты и интерфейсы по Figma. Работаю под вашим брендом, сдаю код в Git или запускаю сайт на вашем хостинге.",
+      cta: "Оценить макет в Telegram",
     },
     cases: {
       title: "Избранные проекты",
@@ -142,7 +131,7 @@ export const workContent: Record<Locale, WorkCopy> = {
           title: "SIRIUS",
           meta: "Инициативный концепт, редакционный лендинг",
           summary:
-            "Сложная тёмная сетка, выверенная типографика и чистая адаптивная вёрстка под десктоп и мобильные экраны без тяжёлых фреймворков.",
+            "Крупная типографика, портрет и коралловые акценты на светлом фоне. Сетка адаптируется к экранам от 360 пикселей.",
           stack: "HTML, CSS, TypeScript, адаптив 360px+",
         },
         {
@@ -179,10 +168,10 @@ export const workContent: Record<Locale, WorkCopy> = {
     agencies: {
       title: "Для агентств и прямых клиентов",
       intro:
-        "Работаю напрямую без прослоек-менеджеров: скидываете ссылку на Figma в Telegram и быстро получаете точную оценку сроков и стоимости.",
-      primaryTitle: "Субподряд для веб-студий по White-Label и NDA",
+        "Пришлите ссылку на Figma и дату запуска в Telegram. Уточню детали и назову сроки и стоимость до начала работы.",
+      primaryTitle: "Под вашим брендом",
       primaryText:
-        "Подключаюсь как внешний фронтенд-разработчик в контуре вашей студии. Не выхожу на вашего клиента напрямую и не публикую закрытые проекты.",
+        "Подпишу NDA и подключусь к вашей команде. Общение с клиентом остаётся за вами. Закрытые проекты в портфолио не попадают.",
       primaryPoints: [
         "Оценка макета в Figma и ТЗ за 15–30 минут в Telegram",
         "Чистый компонентный код в ваш GitHub или GitLab по вашему styleguide",
@@ -202,17 +191,17 @@ export const workContent: Record<Locale, WorkCopy> = {
         {
           title: "Точечные доработки",
           description: "Исправление вёрстки, адаптива, багов интерфейса или добавление новых секций и форм.",
-          deliverable: "Выход: чистый PR или архив с проверкой на мобильных",
+          deliverable: "PR или архив с проверкой на мобильных",
         },
         {
           title: "Лендинг под запуск",
           description: "Вёрстка по готовому макету Figma или сборка посадочной страницы с нуля под рекламу.",
-          deliverable: "Выход: быстрый сайт, деплой и все исходники",
+          deliverable: "Сайт, деплой и все исходники",
         },
         {
           title: "Многостраничный сайт",
           description: "Корпоративный сайт, каталог или веб-инструмент со сложной сеткой и интерактивом.",
-          deliverable: "Выход: структурированный код под ваш бэкенд или хостинг",
+          deliverable: "Код под ваш бэкенд или хостинг",
         },
       ],
     },
@@ -262,14 +251,8 @@ export const workContent: Record<Locale, WorkCopy> = {
   },
   en: {
     hero: {
-      headline: "Websites and interfaces for agencies and founders",
-      subtext:
-        "Production frontend in React, TypeScript, and modern CSS. Plugging into agency teams under White-Label or shipping standalone launches.",
-      cta: "Message on Telegram",
-      availability: "Available for agency subcontracting and new builds. Replies within an hour.",
-      showcaseTitle: "SIRIUS",
-      showcaseNote: "Initiative concept, dark editorial layout",
-      showcaseLink: "Open live demo",
+      subtext: "I turn Figma designs into responsive sites and apps under your brand. I can hand off the code in Git or deploy to your hosting.",
+      cta: "Get a quote on Telegram",
     },
     cases: {
       title: "Selected work",
@@ -282,9 +265,9 @@ export const workContent: Record<Locale, WorkCopy> = {
         {
           id: "sirius",
           title: "SIRIUS",
-          meta: "Initiative concept, editorial landing page",
+          meta: "Self-initiated concept, editorial landing page",
           summary:
-            "Dark editorial grid, disciplined typography, and responsive layout across desktop and mobile viewports without bloated runtime dependencies.",
+            "A responsive editorial layout built around a portrait, oversized type and coral accents. The grid scales down to 360px.",
           stack: "HTML, CSS, TypeScript, 360px+ responsive",
         },
         {
@@ -313,7 +296,7 @@ export const workContent: Record<Locale, WorkCopy> = {
         },
       ],
       archive: [
-        { id: "mitta", title: "MITTA", note: "initiative concept" },
+        { id: "mitta", title: "MITTA", note: "self-initiated concept" },
         { id: "smart-otdelka", title: "Smart Finishing", note: "calculator landing" },
         { id: "p2", title: "IMGIFTED FEST", note: "event platform" },
       ],
