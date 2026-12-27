@@ -1,3 +1,4 @@
+import WorkMotion from "./WorkMotion";
 import { useRef } from "react";
 import { useLang } from "../../context/LangContext";
 import {
@@ -153,6 +154,7 @@ export default function WorkSite() {
           <a href="#top">{c.up} ↑</a>
         </div>
       </footer>
+      <WorkMotion />
     </main>
   );
 }

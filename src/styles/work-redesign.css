@@ -583,3 +583,85 @@ html:has(dialog[open]) {
     transition: none;
   }
 }
+
+/* Resource progress lives outside .page's transformed stacking context. */
+body:has(.work-load) {
+  overflow: hidden;
+}
+.work-load {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 10000;
+  background: white;
+  color: #141416;
+  transition: opacity 200ms ease-out;
+}
+.work-load [role="progressbar"] {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 84px;
+  height: 84px;
+  font: 600 16px/1 var(--font-ui);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  transition: opacity 120ms ease-out;
+}
+.work-load svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+.work-load circle {
+  fill: none;
+  stroke: #eeeef1;
+  stroke-width: 2;
+}
+.work-load circle + circle {
+  stroke: var(--work-accent);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 140ms ease-out;
+}
+.work-load[data-phase="waiting"] [role="progressbar"],
+.work-load[data-phase="leaving"] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .work-page dialog[open] img {
+    animation: work-expand 280ms var(--ease-out);
+  }
+  .work-page dialog[open]::backdrop {
+    animation: work-dim 180ms ease-out;
+  }
+  .work-page .print span {
+    transition: transform 260ms var(--ease-out);
+  }
+  .work-page .print:is(:hover, :focus-visible) span {
+    transform: rotate(90deg);
+  }
+  .work-page .estimate {
+    transition:
+      transform 220ms var(--ease-out),
+      border-color 220ms;
+  }
+  .work-page .estimate:hover {
+    transform: translateX(4px);
+  }
+  .work-page .handle {
+    transition: color 220ms;
+  }
+}
+@keyframes work-expand {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+@keyframes work-dim {
+  from {
+    opacity: 0;
+  }
+}
